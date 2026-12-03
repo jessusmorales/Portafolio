@@ -166,7 +166,7 @@ function App() {
         </nav>
         <div className="header-actions">
           <button className="icon-button theme-button" type="button" aria-label={theme === 'dark' ? 'Activar tema claro' : 'Activar tema oscuro'} onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}>{icon}</button>
-          <button className="button header-interview" type="button" aria-label="Modo entrevista" onClick={() => { setMenuOpen(false); setInterview(true); }}><CirclePlay size={18} /><span>Modo entrevista</span></button>
+          <button className="button header-interview" type="button" aria-label="Modo entrevista" onClick={() => { setMenuOpen(false); setInterview(true); }}><CirclePlay size={18} /><span><span className="interview-prefix">Modo </span>entrevista</span></button>
           <button className="icon-button menu-button" type="button" aria-label={menuOpen ? 'Cerrar menú' : 'Abrir menú'} aria-expanded={menuOpen} aria-controls="main-nav" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X size={22} /> : <Menu size={22} />}</button>
         </div>
       </div>

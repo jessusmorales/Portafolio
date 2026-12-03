@@ -68,6 +68,7 @@ button:disabled { cursor: default; opacity: .45; }
 .button.secondary, .header-interview { border-color: var(--line); background: var(--surface); color: var(--text); }
 .button.secondary:hover, .header-interview:hover { border-color: var(--accent); }
 .header-interview { min-height: 43px; padding: 8px 13px; font-size: .875rem; }
+.header-interview > span::first-letter { text-transform: uppercase; }
 .header-interview svg { color: var(--accent); }
 .menu-button { display: none; }
 
@@ -272,6 +273,10 @@ dialog::backdrop { background: #101210cc; backdrop-filter: blur(6px); }
   .footer-inner { flex-wrap: wrap; }
 }
 
+@media (max-width: 440px) {
+  .header-interview .interview-prefix { display: none; }
+}
+
 @media (max-width: 370px) {
   .container { width: calc(100% - 28px); }
   .header-interview span { display: none; }
@@ -282,5 +287,5 @@ dialog::backdrop { background: #101210cc; backdrop-filter: blur(6px); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
 }
