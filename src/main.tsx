@@ -4,11 +4,11 @@ import { createRoot } from 'react-dom/client';
 import {
   ArrowDown, ArrowUp, Award, Braces, Check, ChevronLeft, ChevronRight, CirclePlay,
   Code2, Copy, ExternalLink, FileDown, FileText, Globe2, Layers3, Mail, MapPin,
-  Menu, MessageCircle, Moon, Pause, PanelsTopLeft, Play, Sun, UsersRound, X,
+  Menu, Moon, Pause, PanelsTopLeft, Play, Sun, UsersRound, X,
 } from 'lucide-react';
 import '@fontsource-variable/manrope';
 import '@fontsource-variable/space-grotesk';
-import { certificates, media, profile, projects, questions } from './content';
+import { certificates, media, profile, projects } from './content';
 import type { Category, Project } from './content';
 import './styles.css';
 
@@ -79,7 +79,6 @@ function ProjectDetail({ project, close }: { project: Project; close: () => void
         <div><h3>El problema</h3><p>{project.challenge}</p></div>
         <div><h3>La implementación</h3><p>{project.implementation}</p></div>
         {project.contribution && <div><h3>Mi aporte</h3><p>{project.contribution}</p></div>}
-        <div className="talking-point"><MessageCircle size={19} /><div><h3>Para conversar en la entrevista</h3><p>{project.talkingPoint}</p></div></div>
         <div className="actions">
           {project.demo && <External href={project.demo} className="button primary"><CirclePlay size={18} /> Abrir demo</External>}
           {project.code && <External href={project.code} className="button secondary"><Code2 size={18} /> Ver código</External>}
@@ -89,30 +88,11 @@ function ProjectDetail({ project, close }: { project: Project; close: () => void
   </Modal>;
 }
 
-function Interview({ close }: { close: () => void }) {
-  const [step, setStep] = useState(0);
-  const question = questions[step];
-  return <Modal label="Modo entrevista" close={close}>
-    <div className="interview">
-      <div className="interview-progress" aria-label={`Pregunta ${step + 1} de ${questions.length}`}>
-        {questions.map((item, index) => <button type="button" key={item.title} onClick={() => setStep(index)} className={index <= step ? 'filled' : ''} aria-label={`Pregunta ${index + 1}: ${item.title}`} aria-current={index === step ? 'step' : undefined} />)}
-      </div>
-      <div className="interview-question" aria-live="polite"><p className="eyebrow">Pregunta {step + 1} de {questions.length}</p><h2>{question.title}</h2><p>{question.prompt}</p></div>
-      <a className="button secondary" href={question.href} onClick={close}>{question.action}</a>
-      <div className="interview-controls">
-        <button className="button secondary" type="button" disabled={step === 0} onClick={() => setStep(step - 1)}>Anterior</button>
-        <button className="button primary" type="button" onClick={() => step === questions.length - 1 ? close() : setStep(step + 1)}>{step === questions.length - 1 ? 'Finalizar' : 'Siguiente'}</button>
-      </div>
-    </div>
-  </Modal>;
-}
-
 function App() {
   const [theme, setTheme] = useState(() => localStorage.getItem('portfolio-theme') === 'light' ? 'light' : 'dark');
   const [paused, setPaused] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   const [filter, setFilter] = useState<(typeof filters)[number]>('Todos');
   const [selection, setSelection] = useState<Project | null>(null);
-  const [interview, setInterview] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('');
   const [copyStatus, setCopyStatus] = useState('');
@@ -166,7 +146,6 @@ function App() {
         </nav>
         <div className="header-actions">
           <button className="icon-button theme-button" type="button" aria-label={theme === 'dark' ? 'Activar tema claro' : 'Activar tema oscuro'} onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}>{icon}</button>
-          <button className="button header-interview" type="button" aria-label="Modo entrevista" onClick={() => { setMenuOpen(false); setInterview(true); }}><CirclePlay size={18} /><span><span className="interview-prefix">Modo </span>entrevista</span></button>
           <button className="icon-button menu-button" type="button" aria-label={menuOpen ? 'Cerrar menú' : 'Abrir menú'} aria-expanded={menuOpen} aria-controls="main-nav" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X size={22} /> : <Menu size={22} />}</button>
         </div>
       </div>
@@ -239,7 +218,7 @@ function App() {
           <div className="section-head"><div><p className="eyebrow section-kicker">Perfil</p><h2>Sobre mí<span>.</span></h2></div></div>
           <div className="about-content">
             <p className="lead">Me interesa el momento en que una decisión técnica cambia la experiencia de quien usa una aplicación.</p>
-            <p>Soy Jesús Anselmo Morales Alvarado, estudiante de octavo ciclo de Ingeniería Informática en la Universidad Peruana Cayetano Heredia. Este portafolio reúne lo que he construido durante mi formación y las decisiones que puedo explicar en una entrevista de desarrollo web.</p>
+            <p>Soy Jesús Anselmo Morales Alvarado, estudiante de octavo ciclo de Ingeniería Informática en la Universidad Peruana Cayetano Heredia. Este portafolio reúne proyectos de mi formación y las decisiones técnicas detrás de su implementación.</p>
             <p>Busco prácticas o una posición junior en frontend. Me gusta convertir requerimientos en componentes que se puedan probar y conectar la interfaz con los servicios y los datos que la sostienen.</p>
             <div className="tech-grid">
               <div><Layers3 size={23} /><h3>Interfaces</h3><p>React, Next.js, TypeScript, HTML y CSS.</p></div>
@@ -295,7 +274,6 @@ function App() {
 
     <footer className="site-footer"><div className="container footer-inner"><span>© 2026 Jesús Morales</span><div><External href={profile.github}>GitHub</External><External href={profile.linkedin}>LinkedIn</External><a href="#inicio">Volver arriba <ArrowUp size={15} /></a></div></div></footer>
     {selection && <ProjectDetail project={selection} close={() => setSelection(null)} />}
-    {interview && <Interview close={() => setInterview(false)} />}
   </>;
 }
 
