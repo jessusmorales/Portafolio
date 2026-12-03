@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.qa/
+*.local
+/CV_Jesus_Anselmo_Morales_Alvarado.*
+/Certificate-JesusAnselmo-MoralesAlvarado*.pdf
+/Foto.jpeg
